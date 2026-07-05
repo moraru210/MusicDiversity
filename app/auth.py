@@ -70,4 +70,4 @@ async def callback(code: str, state: str):
     if "refresh_token" in tokens:
         _token_store["refresh_token"] = tokens["refresh_token"]
 
-    return {"message": "Authenticated. You can now call GET /nationalities"}
+    return {"message": "Authenticated. You can now call GET /nationalities", "access_token": tokens["access_token"]}

@@ -1,6 +1,9 @@
 import asyncio
+import logging
 
 import musicbrainzngs
+
+logger = logging.getLogger(__name__)
 
 musicbrainzngs.set_useragent(
     "spotify-nationality-api", "1.0", "alexandrucristianmoraru@gmail.com"
@@ -54,11 +57,16 @@ async def resolve_nationalities(
     resolved: dict[str, tuple[str, str]] = {}
     unresolved: list[str] = []
 
-    for name in artist_names:
+    total = len(artist_names)
+    for i, name in enumerate(artist_names, 1):
+        logger.info(f"[{i}/{total}] Looking up: {name}")
         result = await get_artist_country(name)
         if result:
+            country_name, country_code = result
+            logger.info(f"  → {country_name} ({country_code})")
             resolved[name] = result
         else:
+            logger.info(f"  → not found")
             unresolved.append(name)
 
     return resolved, unresolved

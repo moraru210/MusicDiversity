@@ -30,6 +30,15 @@ def root():
     }
 
 
+@app.get("/debug/recent")
+async def debug_recent():
+    token = get_access_token()
+    if not token:
+        raise HTTPException(status_code=401, detail="Not authenticated. Visit GET /auth/login first.")
+    artist_names = await get_recent_artists(token)
+    return {"artist_count": len(artist_names), "artists": sorted(artist_names)}
+
+
 @app.get("/nationalities", response_model=NationalitySummary)
 async def nationalities():
     token = get_access_token()
